@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: reactive
+cloud:
+    aws:
+      dynamodb:
+        region: us-east-1
+      credentials:
+        access-key: fakeAccessKey
+        secret-key: fakeSecretKey
