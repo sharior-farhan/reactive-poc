@@ -11,7 +11,7 @@ import java.util.function.Function;
 public class FluxAndMonoServices {
 
     public Flux<String> fruitsFlux() {
-        return Flux.fromIterable(List.of("Mango","Orange","Banana")).log();
+        return Flux.fromIterable(List.of("Mango","Orange","Banana"));
     }
 
     public Flux<String> fruitsFluxMap() {
@@ -254,19 +254,20 @@ public class FluxAndMonoServices {
 
 
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
 
         FluxAndMonoServices fluxAndMonoServices
                 = new FluxAndMonoServices();
 
-        fluxAndMonoServices.fruitsFlux()
-                .subscribe(s -> {
-                    System.out.println("s = " + s);
-                });
+        Flux<String> fruits= Flux.just("Mango","Orange","Banana").log()
+                .delayElements(Duration.ofMillis(500));
+        System.out.println("fruitsFlux start thread = " +Thread.currentThread().getName());
 
-        fluxAndMonoServices.fruitMono()
-                .subscribe(s -> {
-                    System.out.println("Mono -> s = " + s);
-                });
+        fruits.subscribe(s -> {
+            System.out.println("fruitsFlux subscribe thread = " +Thread.currentThread().getName() );
+            System.out.println("s = " + s);
+        });
+        Thread.sleep(5000);
+        System.out.println("fruitsFlux end thread = " +Thread.currentThread().getName() );
     }
 }
